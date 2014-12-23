@@ -17,7 +17,7 @@ using (AndroidJavaClass javaClass = new AndroidJavaClass("<MAIN-ACTIVITY-CLASS-N
 {
     using (AndroidJavaObject activity = javaClass.GetStatic<AndroidJavaObject>("mContext"))
     {
-        activity.Call("showInterstitalAd");
+        activity.Call("showInterstitialAd");
     }
 }
 ```
@@ -48,7 +48,7 @@ Where `initFinishedListener` is a listener to declare as follows:
 
 2) For unity integration, add a global variable at the top of your class as follows:
 ```java
-	public static Context mContext;
+	public static Activity mContext;
 ```
 In your activity's `onCreate`, add:
 ```java
@@ -57,7 +57,7 @@ In your activity's `onCreate`, add:
 Add a method to your Activity:
 ```java
 	public void showInterstitialAd(){
-		RedTroops.getInstance(this).showInterstitialAd(mContext);
+		RedTroops.getInstance(mContext).showInterstitialAd(mContext);
 	}
 ```
 
