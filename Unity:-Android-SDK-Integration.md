@@ -22,7 +22,7 @@ using (AndroidJavaClass javaClass = new AndroidJavaClass("<MAIN-ACTIVITY-CLASS-N
 }
 ```
 
-An example <MAIN-ACTIVITY-CLASS-NAME> for RedTroopsTest app is com.RedTroops.RedTroopsTest.TestActivity.
+An example MAIN-ACTIVITY-CLASS-NAME for RedTroopsTest app is com.RedTroops.RedTroopsTest.TestActivity.
 
 ###Java Code
 
