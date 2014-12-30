@@ -13,11 +13,12 @@ You should have:
 
 To show an interstitial ad, add this code:
 ```csharp
-using (AndroidJavaClass javaClass = new AndroidJavaClass("<MAIN-ACTIVITY-CLASS-NAME>"))
-{
-    using (AndroidJavaObject activity = javaClass.GetStatic<AndroidJavaObject>("mContext"))
+using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
     {
-        activity.Call("showInterstitialAd");
+        using (AndroidJavaObject obj_Activity = cls_UnityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
+        {
+        obj_Activity.CallStatic("showInterstitialAd");
+        }
     }
 }
 ```
@@ -56,7 +57,7 @@ In your activity's `onCreate`, add:
 ``` 
 Add a method to your Activity:
 ```java
-	public void showInterstitialAd(){
+	public static void showInterstitialAd(){
 		RedTroops.getInstance(mContext).showInterstitialAd(mContext);
 	}
 ```
