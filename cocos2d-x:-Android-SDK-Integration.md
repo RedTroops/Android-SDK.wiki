@@ -11,7 +11,7 @@ You should have:
 
 ###cocos2d-x Code
 
-To show an interstitial ad, add this code:
+To show an interstitial ad, add this code to the click event:
 ```cpp
  JniMethodInfo t;
  
@@ -24,14 +24,37 @@ To show an interstitial ad, add this code:
    t.env->DeleteLocalRef(t.classID);
  }
 ```
+To show a banner ad, add this code to the click event:
+```cpp
+ JniMethodInfo t;
+ 
+ if (JniHelper::getStaticMethodInfo(t,
+   "<CLASS-NAME>",
+   "showBannerAd",
+   "()V")) {
+  
+   t.env->CallStaticVoidMethod(t.classID, t.methodID);
+   t.env->DeleteLocalRef(t.classID);
+ }
+```
 
-An example CLASS-NAME for RedTroopsTest app is TestActivity.
+CLASS-NAME is the path of the class. An example CLASS-NAME for RedTroops-CocosTest app is org/cocos2dx/cpp/AppActivity.
 
 ###Java Code
 
-1) In your main activity's `onResume`, call:
+1) Declare at the top of your activity's class:
 ```java
-	RedTroops.getInstance(this).init(initFinishedListener);
+	static Activity mContext;
+```
+
+Add to your main activity's `OnCreate` or `OnResume`, call:
+```java
+	mContext = this;
+```
+
+2) In your main activity's `onResume`, call:
+```java
+	RedTroops.getInstance(mContext).init(initFinishedListener);
 ```
 Where `initFinishedListener` is a listener to declare as follows:
 ```java	
@@ -49,15 +72,36 @@ Where `initFinishedListener` is a listener to declare as follows:
 	};
 ```
 
+> You might want to call `RedTroops.getInstance(mContext).showInterstitialAd(mContext);` in your `OnSuccess();`
+
 2) 
-Add a method to your Activity:
+Add two methods to your Activity:
 ```java
-	public void showInterstitialAd(){
-		RedTroops.getInstance(this).showInterstitialAd(this);
+	static void showInterstitialAd(){
+		mContext.runOnUiThread(new Runnable() {
+			
+			@Override
+			public void run() {
+				RedTroops.getInstance(mContext).showInterstitialAd(mContext);
+				
+			}
+		});
+	}
+```
+```java
+	static void showBannerAd(){
+		mContext.runOnUiThread(new Runnable() {
+			
+			@Override
+			public void run() {
+				RedTroops.getInstance(mContext).showBanner(mContext, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+				
+			}
+		});
 	}
 ```
 
 3) In your activity's `onPause`:
 ```java
-	RedTroops.getInstance(this).endSession();
+	RedTroops.getInstance(this).onPause();
 ```
