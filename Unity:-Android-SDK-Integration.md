@@ -39,7 +39,16 @@ An example MAIN-ACTIVITY-CLASS-NAME for RedTroopsTest app is com.RedTroops.RedTr
 
 ###Java Code
 
-1) In your main activity's `onCreate`, call:
+1) For unity integration, add a global variable at the top of your class as follows:
+```java
+	public static Activity mContext;
+```
+In your activity's `onCreate`, add:
+```java
+	mContext = this;
+``` 
+
+2) In your main activity's `onCreate`, call:
 ```java
 	RedTroops.getInstance(mContext).init(initFinishedListener);
 ```
@@ -59,24 +68,16 @@ Where `initFinishedListener` is a listener to declare as follows:
 	};
 ```
 
->Note: You might want to add `RedTroops.getInstance(mContext).showInterstitialAd(mContext);` in your onSuccess()
+> You might want to add `RedTroops.getInstance(mContext).showInterstitialAd(mContext);` in your onSuccess()
 
-2) For unity integration, add a global variable at the top of your class as follows:
-```java
-	public static Activity mContext;
-```
-In your activity's `onCreate`, add:
-```java
-	mContext = this;
-``` 
-Add two methods to your Activity:
+3) Add two methods to your Activity:
 ```java
 	public static void showInterstitialAd(){
 		mUnityPlayer.currentActivity.runOnUiThread(new Runnable() {
 			
 			@Override
 			public void run() {
-				RedTroops.getInstance(mContext).showBanner(mContext, Gravity.CENTER);
+				RedTroops.getInstance(mContext).showInterstitialAd(mContext);
 			}
 		});
 	}
@@ -93,7 +94,7 @@ Add two methods to your Activity:
 	}
 ```
 
-3) In your activity's `onPause`:
+4) In your activity's `onPause`:
 ```java
 	RedTroops.getInstance(mContext).onPause();
 ```
