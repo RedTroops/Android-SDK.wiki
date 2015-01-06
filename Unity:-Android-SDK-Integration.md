@@ -4,8 +4,7 @@ Follow the steps in our [Android SDK Integration](https://github.com/RedTroops/A
 
 You should have:
 1) Imported RedTroops SDK.
-2) Edited the manifest file.
-3) Added redtroops.properties.
+2) Edited the manifest file, including activities and meta-data.
 4) Added Google Play Services (if you need push notifications integration).
 5) Have no compilation errors.
 
@@ -34,8 +33,6 @@ using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.play
     }
 }
 ```
-
-An example MAIN-ACTIVITY-CLASS-NAME for RedTroopsTest app is com.RedTroops.RedTroopsTest.TestActivity.
 
 ###Java Code
 
@@ -88,7 +85,7 @@ Where `initFinishedListener` is a listener to declare as follows:
 			
 			@Override
 			public void run() {
-				RedTroops.getInstance(mContext).showBanner(mContext, Gravity.CENTER);
+				RedTroops.getInstance(mContext).showBanner(mContext, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 			}
 		});
 	}
@@ -98,3 +95,10 @@ Where `initFinishedListener` is a listener to declare as follows:
 ```java
 	RedTroops.getInstance(mContext).onPause();
 ```
+
+5) In your activity's `onResume`:
+```java
+	RedTroops.getInstance(mContext).onResume();
+```
+
+You may refer to UnityTest app that is available.
