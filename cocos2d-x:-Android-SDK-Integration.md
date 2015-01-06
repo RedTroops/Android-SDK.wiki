@@ -3,7 +3,7 @@
 Follow the steps in our [Android SDK Integration](https://github.com/RedTroops/Android-SDK/wiki/Home) until you reach Editing The Source Code section.
 
 You should have:
-I* mported RedTroops SDK.
+* Imported RedTroops SDK.
 * Edited the manifest file, including the activities and meta data.
 * Added Google Play Services (if you need push notifications integration).
 * Have no compilation errors.
@@ -108,3 +108,5 @@ Add two methods to your Activity:
 ```java
 	RedTroops.getInstance(this).onResume();
 ```
+
+You may refer to CocosTest app that is available.
