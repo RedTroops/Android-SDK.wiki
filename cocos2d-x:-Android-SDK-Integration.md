@@ -3,11 +3,10 @@
 Follow the steps in our [Android SDK Integration](https://github.com/RedTroops/Android-SDK/wiki/Home) until you reach Editing The Source Code section.
 
 You should have:
-1) Imported RedTroops SDK.
-2) Edited the manifest file.
-3) Added redtroops.properties.
-4) Added Google Play Services (if you need push notifications integration).
-5) Have no compilation errors.
+I* mported RedTroops SDK.
+* Edited the manifest file, including the activities and meta data.
+* Added Google Play Services (if you need push notifications integration).
+* Have no compilation errors.
 
 ###cocos2d-x Code
 
@@ -52,7 +51,7 @@ Add to your main activity's `OnCreate` or `OnResume`, call:
 	mContext = this;
 ```
 
-2) In your main activity's `onResume`, call:
+2) In your main activity's `onCreate`, call:
 ```java
 	RedTroops.getInstance(mContext).init(initFinishedListener);
 ```
@@ -104,4 +103,8 @@ Add two methods to your Activity:
 3) In your activity's `onPause`:
 ```java
 	RedTroops.getInstance(this).onPause();
+```
+4) In your activity's `onResume`:
+```java
+	RedTroops.getInstance(this).onResume();
 ```
