@@ -86,8 +86,8 @@ In application tag, add the following activity, receiver, service, and Google Pl
         <!-- End of RedTroops SDK (MANDATORY) -->
 ```
 
-> *gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project. Example: 330435028307
-> *api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website. Example: OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d
+*gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project. Example: 330435028307
+*api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website. Example: OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d
 
 ####Editing The Source Code
 
