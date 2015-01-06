@@ -3,10 +3,10 @@
 Follow the steps in our [Android SDK Integration](https://github.com/RedTroops/Android-SDK/wiki/Home) until you reach Editing The Source Code section.
 
 You should have:
-. Imported RedTroops SDK.
-. Edited the manifest file, including activities and meta-data.
-. Added Google Play Services (if you need push notifications integration).
-. Have no compilation errors.
+* Imported RedTroops SDK.
+* Edited the manifest file, including activities and meta-data.
+* Added Google Play Services (if you need push notifications integration).
+* Have no compilation errors.
 
 ###Unity Code
 
