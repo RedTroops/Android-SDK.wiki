@@ -41,12 +41,10 @@ Add the following permissions (Mandatory):
 ```xml
 	<!-- Permissions for RedTroops SDK-->
 	<uses-permission android:name="android.permission.INTERNET"/>
-   <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
-
-      <!-- GET_ACCOUNTS permission is only needed if the minSdkVersion is lower
+        <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+        <!-- GET_ACCOUNTS permission is only needed if the minSdkVersion is lower
 		than 14 (4.0.4), you may remove it otherwise -->
 	<uses-permission android:name="android.permission.GET_ACCOUNTS"/>
-    
 	<!-- End of Permissions for RedTroops SDK-->
 ```
 
@@ -58,7 +56,7 @@ In application tag, add the following activity, receiver, service, and Google Pl
             android:name="com.RedTroops.RedTroopsSDK.Interstitial"
             android:configChanges="orientation|keyboardHidden|screenLayout"
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.Black.NoTitleBar" />
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- GCM Receiver for RedTroops SDK -->
         <receiver
@@ -83,18 +81,13 @@ In application tag, add the following activity, receiver, service, and Google Pl
             </intent-filter>
         </receiver>
 
-
+        <meta-data android:name="api_key" android:value="your_api_key"/>
+        <meta-data android:name="gcm_sender_id" android:value="your_gcm_sender_id"/>
         <!-- End of RedTroops SDK (MANDATORY) -->
 ```
 
-6) Go to your assets folder, and create a new file. Name it “redtroops.properties”. Add the following keys and their corresponding values. For example:
-```
-	gcm_sender_id=330435028307
-	api_key=OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d
-```
-
-*gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project.
-*api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website.
+> *gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project. Example: 330435028307
+> *api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website. Example: OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d
 
 ####Editing The Source Code
 
@@ -125,11 +118,15 @@ Where `initFinishedListener` is a listener to declare as follows:
 
 It is preferred to call this in `initFinishedListener`'s `onSuccess()` so that it is made sure that the initialization has finished. The parameter passed to `showInterstitialAd` must be an activity.
 
-3) To end your session, add the following to your last activity's `onDestroy`:
+3) Add this to your onPause() on every activity:
 ```java
-	RedTroops.getInstance(this).endSession();
+        RedTroops.getInstance(this).onPause();
 ```
-This should only be called once on exiting the app.
+
+4) Add this to your onResume() on every activity:
+```java
+        RedTroops.getInstance(this).onResume();
+```
 
 ###More Options
 
