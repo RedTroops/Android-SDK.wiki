@@ -82,13 +82,15 @@ In application tag, add the following activity, receiver, service, and Google Pl
         </receiver>
 
         <meta-data android:name="api_key" android:value="your_api_key"/>
-        <meta-data android:name="gcm_sender_id" android:value="your_gcm_sender_id"/>
+        <meta-data android:name="gcm_sender_id" android:value="gcm[your_gcm_sender_id]"/>
         <!-- End of RedTroops SDK (MANDATORY) -->
 ```
 
-*gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project. Example: 330435028307.
+*gcm_sender_id* is the Project Number that you obtained from Google Cloud Console when you created the project plus the word "gcm" added to its beginning. Example:
+`<meta-data android:name="gcm_sender_id" android:value="gcm330435028307"/>`
 
-*api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website. Example: OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d
+*api_key* is the Api Key which is listed in the app details in My Apps at RedTroops developer website. Example: 
+`<meta-data android:name="api_key" android:value="OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d"/>`
 
 ####Editing The Source Code
 
