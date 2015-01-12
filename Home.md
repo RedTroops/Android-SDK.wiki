@@ -94,7 +94,7 @@ In application tag, add the following activity, receiver, service, and Google Pl
 
 ####Editing The Source Code
 
-1) In your main activity's `onCreate`, call:
+1) In every activity's `onCreate` which you want to show ads in, call:
 ```java
 	RedTroops.getInstance(this).init(initFinishedListener);
 ```
@@ -123,12 +123,20 @@ It is preferred to call this in `initFinishedListener`'s `onSuccess()` so that i
 
 3) Add this to your onPause() on every activity:
 ```java
-        RedTroops.getInstance(this).onPause();
+        @Override
+	protected void onPause() {
+		RedTroops.getInstance(this).onPause();
+		super.onPause();
+	}
 ```
 
-4) Add this to your onResume() on every activity:
+4) Add this to your onResume() on every activity (including ones you do not show ads in):
 ```java
-        RedTroops.getInstance(this).onResume();
+        @Override
+	protected void onResume() {
+	RedTroops.getInstance(this).onResume();
+	super.onResume();
+	}
 ```
 
 ###More Options
