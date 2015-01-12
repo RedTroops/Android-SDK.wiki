@@ -93,8 +93,9 @@ In application tag, add the following activity, receiver, service, and Google Pl
 `<meta-data android:name="api_key" android:value="OpjFdYiCEaEUsrLL8AAzpNYx19TSAY1d"/>`
 
 > Make sure you have added the meta-data needed for Google Play Services <meta-data
->           android:name="com.google.android.gms.version"
->           android:value="@integer/google_play_services_version" />
+           android:name="com.google.android.gms.version"
+           android:value="@integer/google_play_services_version" />
+
 ####Editing The Source Code
 
 1) In every activity's `onCreate` which you want to show ads in, call:
