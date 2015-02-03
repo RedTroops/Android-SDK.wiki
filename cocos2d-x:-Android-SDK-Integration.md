@@ -93,8 +93,7 @@ Add two methods to your Activity:
 			
 			@Override
 			public void run() {
-				RedTroops.getInstance(mContext).showBanner(mContext, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-				
+				RedTroops.getInstance(mContext).showBanner(mContext);
 			}
 		});
 	}
