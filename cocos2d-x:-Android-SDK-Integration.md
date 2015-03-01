@@ -109,3 +109,5 @@ Add two methods to your Activity:
 ```
 
 You may refer to CocosTest app that is available.
+
+>Note that cocos2d folder (which contains cocos2d binaries) is not available in order to decrease the size of the repository. Please copy it from one of your projects manually if you'd like to run CocosTest app project.
