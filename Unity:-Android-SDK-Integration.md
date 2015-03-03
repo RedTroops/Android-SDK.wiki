@@ -25,9 +25,11 @@ using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.play
 
 **JavaScript:**
 ``` javascript
-var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer"));
-var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity"));
+#if UNITY_ANDROID
+var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity");
 obj_Activity.CallStatic("showInterstitialAd");
+#endif
 ```
 
 To show a banner ad, add this code:
@@ -44,9 +46,11 @@ using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.play
 
 **JavaScript:**
 ``` javascript
-var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer"));
-var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity"));
+#if UNITY_ANDROID
+var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity");
 obj_Activity.CallStatic("showBannerAd");
+#endif
 ```
 
 ###Java Code in your Android Project
