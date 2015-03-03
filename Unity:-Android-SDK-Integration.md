@@ -10,7 +10,9 @@ You should have:
 
 ###Unity Code
 
-To show an interstitial ad, add this code:
+To show an interstitial ad, add this code to the event in your Unity Script:
+
+**C#:**
 ```csharp
 using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
     {
@@ -19,10 +21,17 @@ using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.play
         obj_Activity.CallStatic("showInterstitialAd");
         }
     }
-}
+```
+
+**JavaScript:**
+``` javascript
+var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer"));
+var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity"));
+obj_Activity.CallStatic("showInterstitialAd");
 ```
 
 To show a banner ad, add this code:
+**C#:**
 ```csharp
 using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
     {
@@ -31,10 +40,16 @@ using (AndroidJavaClass cls_UnityPlayer = new AndroidJavaClass("com.unity3d.play
         obj_Activity.CallStatic("showBannerAd");
         }
     }
-}
 ```
 
-###Java Code
+**JavaScript:**
+``` javascript
+var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer"));
+var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity"));
+obj_Activity.CallStatic("showBannerAd");
+```
+
+###Java Code in your Android Project
 
 1) For unity integration, add a global variable at the top of your class as follows:
 ```java
