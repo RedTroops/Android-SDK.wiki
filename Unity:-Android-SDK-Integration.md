@@ -120,4 +120,4 @@ Where `initFinishedListener` is a listener to declare as follows:
 	RedTroops.getInstance(mContext).onResume();
 ```
 
-You may refer to UnityTest app that is available.
+You may refer to [UnityTest app](https://github.com/RedTroops/RedTroops-Android-Unity) that is available.
