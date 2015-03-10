@@ -139,6 +139,17 @@ public class UnityPlayerNativeActivity extends NativeActivity
         });
     }
 
+
+    public static void showBannerAd(){
+        mUnityPlayer.currentActivity.runOnUiThread(new Runnable() {
+
+            @Override
+            public void run() {
+                RedTroops.getInstance(mContext).showBannerAd(mContext);
+            }
+        });
+    }
+
     // Quit Unity
     @Override protected void onDestroy ()
     {
