@@ -22,6 +22,9 @@ In your activity's `onCreate`, add:
 	mContext = this;
 ``` 
 
+> If the global mUnityPlayer is not static (such as in Unity 5.1), set your mUnityPlayer to static as in:
+> `protected static UnityPlayer mUnityPlayer;`
+
 2) In your main activity's `onCreate`, call:
 ```java
 	RedTroops.getInstance(mContext).init(initFinishedListener);
@@ -32,7 +35,7 @@ Where `initFinishedListener` is a listener to declare as follows:
 
 		@Override
 		public void onSuccess() {
-			// TODO Do on init success. Most probably showInterstitialAd();
+			// TODO Do on init success.
 		}
 
 		@Override
@@ -42,7 +45,7 @@ Where `initFinishedListener` is a listener to declare as follows:
 	};
 ```
 
-> You might want to add `RedTroops.getInstance(mContext).showInterstitialAd(mContext);` in your onSuccess()
+> You might want to add `RedTroops.getInstance(mContext).showInterstitialAd(mContext, true);` in your onSuccess()
 
 3) Add two methods to your Activity:
 ```java
@@ -56,6 +59,9 @@ Where `initFinishedListener` is a listener to declare as follows:
 		});
 	}
 ```
+> If you'd like the interstitial ad to be force shown (if it were not cached) call instead:
+> 'RedTroops.getInstance(mContext).showInterstitialAd(mContext, true);'
+
 ```java
 	public static void showBannerAd(){
 		mUnityPlayer.currentActivity.runOnUiThread(new Runnable() {
